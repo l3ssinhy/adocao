@@ -1,6 +1,5 @@
 import javax.swing.*;
 import java.sql.PreparedStatement;
-
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 void main() {
@@ -25,13 +24,13 @@ void main() {
     idade.setBounds(20,150,250,40);
     tela.add(idade);
 
-    JLabel labelTipo = new JLabel("Tipo:");
-    labelTipo.setBounds(20, 190, 150, 40);
-    tela.add(labelTipo);
-
-    JTextField tipo = new JTextField();
-    tipo.setBounds(20,220,250,40);
+    JLabel tipo = new JLabel("Tipo:");
+    tipo.setBounds(20, 190, 250, 40);
     tela.add(tipo);
+
+    JComboBox<Tipo> tipoAdocao = new JComboBox(Tipo.values());
+    tipoAdocao.setBounds(20,220,250,40);
+    tela.add(tipoAdocao);
 
     JLabel labelRaca = new JLabel("Raça:");
     labelRaca.setBounds(20, 260, 150, 40);
@@ -64,21 +63,19 @@ void main() {
     enviar.addActionListener(e -> {
         String nomeCompleto = nome.getText();
         String idadeAnimal = idade.getText();
-        String tipoAnimal = tipo.getText();
         String racaAnimal = raca.getText();
         String enderecoTutor = endereco.getText();
         String telefoneTutor = telefone.getText();
-        String sql = "INSERT INTO animal (nome, idade, tipo, raca, endereco, telefone) VALUES (?,?,?,?,?,?)";
+        String sql = "INSERT INTO animal (nome, idade, raca, endereco, telefone) VALUES (?,?,?,?,?)";
 
         try {
 
             PreparedStatement ps = Conexao.conectar().prepareStatement(sql);
             ps.setString(1, nomeCompleto);
             ps.setString(2, idadeAnimal);
-            ps.setString(3, tipoAnimal);
-            ps.setString(4, racaAnimal);
-            ps.setString(5, enderecoTutor);
-            ps.setString(6, telefoneTutor);
+            ps.setString(3, racaAnimal);
+            ps.setString(4, enderecoTutor);
+            ps.setString(5, telefoneTutor);
             ps.executeUpdate();
 
             JOptionPane.showMessageDialog(null, "Adoção feita com sucesso!");

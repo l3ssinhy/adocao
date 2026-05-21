@@ -2,14 +2,14 @@ public class Adocao {
 
     private String nome;
     private String idade;
-    private Enum tipo;
+    private String tipo;
     private String raca;
     private String endereco;
     private int telefone;
 
     public Adocao(){}
 
-    public Adocao(String nome, String idade, Enum tipo, String raca, String endereco, int telefone) {
+    public Adocao(String nome, String idade, String tipo, String raca, String endereco, int telefone) {
         this.nome = nome;
         this.idade = idade;
         this.tipo = tipo;
@@ -18,9 +18,7 @@ public class Adocao {
         this.telefone = telefone;
     }
 
-    public String getNome() {
-        return nome;
-    }
+    public String getNome() { return nome; }
     public void setNome(String nome) {
         this.nome = nome;
     }
@@ -32,18 +30,16 @@ public class Adocao {
         this.idade = idade;
     }
 
-    public Enum getTipo() {
+    public String getTipo() {
         return tipo;
     }
-    public void setTipo(Enum tipo) {
+    public void setTipo(String tipo) {
         this.tipo = tipo;
     }
 
-    public String getRaca() {
-        return raca;
-    }
-    public void setRaca(String raça) {
-        this.raca = raça;
+    public String getRaca() { return raca; }
+    public void setRaca(String raca) {
+        this.raca = raca;
     }
 
     public String getEndereco() {
@@ -71,6 +67,4 @@ public class Adocao {
                 ", telefone=" + telefone +
                 '}';
     }
-
-
 }
